@@ -196,6 +196,10 @@ def main():
 
     print(f"対象日数: {len(dates)}")
 
+    expected_files = {
+        f"sst_{date}.png" for date in dates
+    }
+
     for date in dates:
         points = list(daily[date].values())
 
@@ -208,7 +212,13 @@ def main():
 
         print(f"保存完了: {output_file}")
 
-    print("全画像の生成が完了しました")
+    # 全画像の生成成功後に、古いSST画像だけを削除
+    for old_file in OUTPUT_DIR.glob("sst_*.png"):
+        if old_file.name not in expected_files:
+            old_file.unlink()
+            print(f"古い画像を削除: {old_file}")
+
+    print("全画像の生成と整理が完了しました")
 
 
 if __name__ == "__main__":
