@@ -44,6 +44,7 @@ jobs:
 
           git add data/japan_sst.csv
           git add data/images/
+          git add data/sst_dates.json
 
           if ! git diff --cached --quiet; then
             git commit -m "Update Japan SST data and images"

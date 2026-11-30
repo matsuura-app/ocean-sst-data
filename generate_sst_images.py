@@ -1,4 +1,5 @@
 import csv
+import json
 import math
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -211,6 +212,20 @@ def main():
         image.save(output_file, format="PNG", optimize=True)
 
         print(f"保存完了: {output_file}")
+
+    # 生成したPNGの日付一覧をJSONで保存
+    manifest_file = Path("data/sst_dates.json")
+    manifest_file.parent.mkdir(parents=True, exist_ok=True)
+
+    manifest = {
+        "dates": dates
+    }
+
+    manifest_file.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
+    print(f"日付一覧を保存: {manifest_file}")
 
     # 全画像の生成成功後に、古いSST画像だけを削除
     for old_file in OUTPUT_DIR.glob("sst_*.png"):
